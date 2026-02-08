@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+
+# Large Datasets
+*.jsonl
+*.csv
+*.h5
+*.npy
+*.pth
+*.bin
+*.model
+quantum_trade_ai/quantum_trading_universal_100k.jsonl
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+
+# Misc
+*.log
+.gemini/
+.agent/
+brain/
