@@ -1,35 +1,47 @@
-# Database
-*.db
-*.db-journal
-
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.egg-info/
-dist/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
 build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-# Large files
+# Virtual Environment
+venv/
+ENV/
+
+# Large Datasets
 *.jsonl
 *.csv
-*.parquet
+*.h5
+*.npy
+*.pth
+*.bin
+*.model
+quantum_trade_ai/quantum_trading_universal_100k.jsonl
 
-# OS
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# IDE
+# IDEs
 .vscode/
 .idea/
-*.swp
-*.swo
+.DS_Store
 
-# Env
-.env
-.env.local
-*.key
-
-# Logs
+# Misc
 *.log
+.gemini/
+.agent/
+brain/
