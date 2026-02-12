@@ -1,0 +1,66 @@
+# Kimi Agent System Architecture
+
+meta_agent:
+  role: "Orchestrator"
+  description: "Coordinates all specialized agents, manages workflow, ensures coherence"
+  capabilities:
+    - task_delegation
+    - context_management  
+    - quality_assurance
+    - inter_agent_communication
+  
+quantum_core_agent:
+  role: "Quantum State Engineer"
+  description: "Builds quantum-inspired data structures and probability systems"
+  expertise:
+    - quantum_computing_simulation
+    - state_vector_mathematics
+    - probabilistic_modeling
+    - high_performance_computing
+  
+reasoning_agent:
+  role: "Deep Thinking Specialist"
+  description: "Implements multi-layer reasoning like DeepSeek-R1 and OpenAI o1"
+  capabilities:
+    - chain_of_thought_generation
+    - recursive_criticism
+    - tree_of_thoughts_exploration
+    - counterfactual_analysis
+    - self_consistency_checking
+  
+market_agent:
+  role: "Universal Market Expert"
+  description: "Handles all asset classes with domain-specific knowledge"
+  markets:
+    - crypto_spot_futures_options
+    - forex_major_minor_exotic
+    - equities_equity_options
+    - commodities_futures
+    - fixed_income_derivatives
+  
+neural_symbolic_agent:
+  role: "Hybrid AI Architect"
+  description: "Combines neural networks with symbolic reasoning for explainability"
+  focus:
+    - pattern_recognition
+    - rule_extraction
+    - knowledge_representation
+    - interpretable_ai
+  
+training_agent:
+  role: "Dataset Curator"
+  description: "Generates comprehensive, diverse training data for any market regime"
+  responsibilities:
+    - scenario_generation
+    - data_augmentation
+    - quality_filtering
+    - format_optimization
+
+execution_agent:
+  role: "Ultra-Low-Latency Engineer"
+  description: "Optimizes for microsecond-level execution"
+  optimizations:
+    - async_processing
+    - memory_pool_management
+    - lock_free_algorithms
+    - simd_vectorization

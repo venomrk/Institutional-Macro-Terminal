@@ -1,0 +1,309 @@
+// NexusTrade AI Swarm Strategy - TradingView Pine Script
+// ========================================================
+// Replicates the multi-agent consensus logic from NexusTrade
+// Agents: Technical Analyst, Sentiment Oracle, Risk Guardian, Execution Optimizer
+// 
+// @version=5
+strategy("NexusTrade AI Swarm", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=2, pyramiding=0)
+
+// ============================================
+// INPUTS
+// ============================================
+
+// Technical Analyst Settings
+group_ta = "📊 Technical Analyst (35%)"
+ema_fast = input.int(8, "Fast EMA", minval=1, group=group_ta)
+ema_slow = input.int(21, "Slow EMA", minval=1, group=group_ta)
+ema_trend = input.int(50, "Trend EMA", minval=1, group=group_ta)
+ema_major = input.int(200, "Major Trend EMA", minval=1, group=group_ta)
+rsi_length = input.int(14, "RSI Length", minval=1, group=group_ta)
+rsi_overbought = input.int(70, "RSI Overbought", minval=50, maxval=100, group=group_ta)
+rsi_oversold = input.int(30, "RSI Oversold", minval=0, maxval=50, group=group_ta)
+volume_ma_length = input.int(20, "Volume MA Length", minval=1, group=group_ta)
+
+// Sentiment Oracle Settings (Simulated via price action)
+group_so = "🔮 Sentiment Oracle (25%)"
+funding_sim_length = input.int(8, "Funding Rate Simulation Length", minval=1, group=group_so)
+oi_sim_length = input.int(14, "OI Change Simulation Length", minval=1, group=group_so)
+contrarian_threshold = input.float(0.7, "Contrarian Threshold", minval=0.5, maxval=1.0, step=0.1, group=group_so)
+
+// Risk Guardian Settings
+group_rg = "🛡️ Risk Guardian (25%)"
+max_risk_pct = input.float(2.0, "Max Risk Per Trade %", minval=0.1, maxval=10.0, step=0.1, group=group_rg)
+atr_length = input.int(14, "ATR Length", minval=1, group=group_rg)
+atr_multiplier = input.float(2.0, "ATR Stop Multiplier", minval=0.5, maxval=5.0, step=0.1, group=group_rg)
+min_atr_filter = input.float(50.0, "Min ATR Filter (BTC)", minval=0, group=group_rg)
+max_daily_trades = input.int(3, "Max Daily Trades", minval=1, maxval=10, group=group_rg)
+
+// Execution Optimizer Settings
+group_eo = "⚡ Execution Optimizer (15%)"
+spread_threshold = input.float(0.1, "Max Spread % for Market Order", minval=0.01, maxval=1.0, step=0.01, group=group_eo)
+momentum_length = input.int(5, "Short-term Momentum Length", minval=1, group=group_eo)
+
+// Consensus Settings
+group_consensus = "🎯 Consensus Settings"
+consensus_threshold = input.float(0.75, "Consensus Threshold", minval=0.5, maxval=1.0, step=0.05, group=group_consensus)
+weight_ta = input.float(0.35, "Technical Analyst Weight", minval=0, maxval=1, step=0.05, group=group_consensus)
+weight_so = input.float(0.25, "Sentiment Oracle Weight", minval=0, maxval=1, step=0.05, group=group_consensus)
+weight_rg = input.float(0.25, "Risk Guardian Weight", minval=0, maxval=1, step=0.05, group=group_consensus)
+weight_eo = input.float(0.15, "Execution Optimizer Weight", minval=0, maxval=1, step=0.05, group=group_consensus)
+
+// Visual Settings
+group_visual = "🎨 Visual Settings"
+show_emas = input.bool(true, "Show EMAs", group=group_visual)
+show_signals = input.bool(true, "Show Entry Signals", group=group_visual)
+show_panel = input.bool(true, "Show Agent Panel", group=group_visual)
+
+// ============================================
+// TECHNICAL ANALYST AGENT
+// ============================================
+
+// EMAs
+ema8 = ta.ema(close, ema_fast)
+ema21 = ta.ema(close, ema_slow)
+ema50 = ta.ema(close, ema_trend)
+ema200 = ta.ema(close, ema_major)
+
+// RSI
+rsi = ta.rsi(close, rsi_length)
+
+// Volume
+vol_sma = ta.sma(volume, volume_ma_length)
+vol_ratio = volume / vol_sma
+
+// EMA Crossover Signals
+ema_bullish_cross = ta.crossover(ema8, ema21)
+ema_bearish_cross = ta.crossunder(ema8, ema21)
+
+// Trend Direction
+trend_bullish = ema8 > ema21 and ema21 > ema50
+trend_bearish = ema8 < ema21 and ema21 < ema50
+
+// RSI Conditions
+rsi_not_overbought = rsi < rsi_overbought
+rsi_not_oversold = rsi > rsi_oversold
+rsi_bullish_zone = rsi > 40 and rsi < 70
+rsi_bearish_zone = rsi < 60 and rsi > 30
+
+// Volume Confirmation
+volume_confirmed = vol_ratio > 1.0
+
+// Technical Analyst Signal & Confidence
+ta_buy_signal = (ema_bullish_cross or trend_bullish) and rsi_not_overbought and volume_confirmed
+ta_sell_signal = (ema_bearish_cross or trend_bearish) and rsi_not_oversold and volume_confirmed
+
+// Calculate TA confidence (0 to 1)
+ta_trend_score = trend_bullish ? 0.4 : trend_bearish ? -0.4 : 0
+ta_rsi_score = rsi < 30 ? 0.3 : rsi > 70 ? -0.3 : (50 - rsi) / 100
+ta_volume_score = math.min(vol_ratio - 1, 0.3)
+ta_confidence = math.abs(ta_trend_score + ta_rsi_score + ta_volume_score)
+ta_signal = ta_buy_signal ? 1.0 : ta_sell_signal ? -1.0 : 0.0
+
+// ============================================
+// SENTIMENT ORACLE AGENT
+// ============================================
+// Note: TradingView doesn't have direct funding rate/OI data
+// We simulate sentiment using price momentum and volume patterns
+
+// Simulated Funding Rate (based on recent price bias)
+price_momentum = (close - ta.sma(close, funding_sim_length)) / ta.sma(close, funding_sim_length) * 100
+simulated_funding = price_momentum / 10  // Normalize
+
+// Simulated OI Change (based on volume trend)
+vol_change = (ta.sma(volume, 3) - ta.sma(volume, oi_sim_length)) / ta.sma(volume, oi_sim_length) * 100
+
+// Fear & Greed Simulation (based on RSI and volatility)
+volatility_pct = ta.atr(14) / close * 100
+fear_greed = 50 + (rsi - 50) * 0.5 + (volatility_pct > 3 ? -10 : volatility_pct < 1 ? 10 : 0)
+fear_greed_clamped = math.max(0, math.min(100, fear_greed))
+
+// Sentiment Bias
+sentiment_bullish = simulated_funding < -0.05 or fear_greed_clamped < 30  // Contrarian
+sentiment_bearish = simulated_funding > 0.1 or fear_greed_clamped > 75   // Contrarian
+
+// Contrarian Flag
+contrarian_long = simulated_funding < -0.1 and fear_greed_clamped < 25
+contrarian_short = simulated_funding > 0.15 and fear_greed_clamped > 80
+
+// Sentiment Signal & Confidence
+so_signal = contrarian_long ? 1.0 : contrarian_short ? -1.0 : sentiment_bullish ? 0.5 : sentiment_bearish ? -0.5 : 0.0
+so_confidence = math.abs(so_signal) * (contrarian_long or contrarian_short ? 0.9 : 0.6)
+
+// ============================================
+// RISK GUARDIAN AGENT
+// ============================================
+
+// ATR for volatility filter and stops
+atr = ta.atr(atr_length)
+atr_filter_pass = atr >= min_atr_filter or min_atr_filter == 0
+
+// Position Sizing (based on ATR)
+stop_distance = atr * atr_multiplier
+risk_per_trade = strategy.equity * (max_risk_pct / 100)
+position_size_raw = risk_per_trade / stop_distance
+position_size = math.min(position_size_raw, strategy.equity * 0.25 / close)  // Max 25% position
+
+// Daily Trade Counter (simplified - resets each bar for demo)
+var int daily_trades = 0
+is_new_day = ta.change(time("D")) != 0
+if is_new_day
+    daily_trades := 0
+
+trade_limit_ok = daily_trades < max_daily_trades
+
+// Risk Approval
+rg_approved = atr_filter_pass and trade_limit_ok
+rg_signal = rg_approved ? 1.0 : -1.0
+rg_confidence = rg_approved ? 0.9 : 0.0
+
+// ============================================
+// EXECUTION OPTIMIZER AGENT
+// ============================================
+
+// Spread Estimation (using high-low as proxy)
+spread_estimate = (high - low) / close * 100
+spread_ok = spread_estimate < spread_threshold * 10  // Relaxed for crypto
+
+// Short-term Momentum
+short_momentum = ta.roc(close, momentum_length)
+momentum_aligned_long = short_momentum > 0
+momentum_aligned_short = short_momentum < 0
+
+// Urgency Assessment
+eo_immediate_long = momentum_aligned_long and spread_ok and vol_ratio > 1.2
+eo_immediate_short = momentum_aligned_short and spread_ok and vol_ratio > 1.2
+eo_patient = not eo_immediate_long and not eo_immediate_short and spread_ok
+eo_abort = not spread_ok
+
+// Execution Signal
+eo_signal = eo_immediate_long ? 1.0 : eo_immediate_short ? -1.0 : eo_patient ? 0.5 : 0.0
+eo_confidence = eo_abort ? 0.0 : eo_immediate_long or eo_immediate_short ? 0.85 : 0.5
+
+// ============================================
+// CONSENSUS CALCULATION
+// ============================================
+
+// Weighted Scores
+weighted_ta = ta_signal * ta_confidence * weight_ta
+weighted_so = so_signal * so_confidence * weight_so
+weighted_rg = rg_signal * weight_rg  // Binary approval
+weighted_eo = eo_signal * eo_confidence * weight_eo
+
+// Total Consensus Score
+direction_score = weighted_ta + weighted_so
+consensus_score = math.abs(direction_score) / (weight_ta + weight_so)
+
+// Determine Direction
+consensus_direction = direction_score > 0.1 ? 1 : direction_score < -0.1 ? -1 : 0
+
+// Final Trade Decision
+should_buy = consensus_score >= consensus_threshold and consensus_direction == 1 and rg_approved and not eo_abort
+should_sell = consensus_score >= consensus_threshold and consensus_direction == -1 and rg_approved and not eo_abort
+
+// ============================================
+// STRATEGY EXECUTION
+// ============================================
+
+// Entry Conditions
+long_entry = should_buy and strategy.position_size == 0
+short_entry = should_sell and strategy.position_size == 0
+
+// Calculate Stop Loss and Take Profit
+long_stop = close - (atr * atr_multiplier)
+long_tp = close + (atr * atr_multiplier * 2)  // 2:1 R:R
+short_stop = close + (atr * atr_multiplier)
+short_tp = close - (atr * atr_multiplier * 2)
+
+// Execute Trades
+if long_entry
+    strategy.entry("Long", strategy.long)
+    strategy.exit("Long Exit", "Long", stop=long_stop, limit=long_tp)
+    daily_trades := daily_trades + 1
+
+if short_entry
+    strategy.entry("Short", strategy.short)
+    strategy.exit("Short Exit", "Short", stop=short_stop, limit=short_tp)
+    daily_trades := daily_trades + 1
+
+// ============================================
+// VISUALIZATION
+// ============================================
+
+// Plot EMAs
+plot(show_emas ? ema8 : na, "EMA 8", color=color.new(color.blue, 0), linewidth=1)
+plot(show_emas ? ema21 : na, "EMA 21", color=color.new(color.orange, 0), linewidth=1)
+plot(show_emas ? ema50 : na, "EMA 50", color=color.new(color.purple, 0), linewidth=2)
+plot(show_emas ? ema200 : na, "EMA 200", color=color.new(color.red, 0), linewidth=2)
+
+// Entry Signals
+plotshape(show_signals and long_entry, "Buy Signal", shape.triangleup, location.belowbar, color.new(color.green, 0), size=size.normal)
+plotshape(show_signals and short_entry, "Sell Signal", shape.triangledown, location.abovebar, color.new(color.red, 0), size=size.normal)
+
+// Stop Loss Lines
+var line long_sl_line = na
+var line short_sl_line = na
+
+if long_entry
+    long_sl_line := line.new(bar_index, long_stop, bar_index + 20, long_stop, color=color.red, style=line.style_dashed)
+    
+if short_entry
+    short_sl_line := line.new(bar_index, short_stop, bar_index + 20, short_stop, color=color.red, style=line.style_dashed)
+
+// Background Color for Trend
+bgcolor(trend_bullish ? color.new(color.green, 95) : trend_bearish ? color.new(color.red, 95) : na)
+
+// ============================================
+// AGENT PANEL (Table)
+// ============================================
+
+var table agentPanel = table.new(position.top_right, 3, 7, bgcolor=color.new(color.black, 80), border_width=1)
+
+if show_panel and barstate.islast
+    // Header
+    table.cell(agentPanel, 0, 0, "Agent", text_color=color.white, text_size=size.small)
+    table.cell(agentPanel, 1, 0, "Signal", text_color=color.white, text_size=size.small)
+    table.cell(agentPanel, 2, 0, "Conf", text_color=color.white, text_size=size.small)
+    
+    // Technical Analyst
+    ta_color = ta_signal > 0 ? color.green : ta_signal < 0 ? color.red : color.gray
+    table.cell(agentPanel, 0, 1, "📊 TA (35%)", text_color=color.white, text_size=size.small)
+    table.cell(agentPanel, 1, 1, ta_signal > 0 ? "BUY" : ta_signal < 0 ? "SELL" : "HOLD", text_color=ta_color, text_size=size.small)
+    table.cell(agentPanel, 2, 1, str.tostring(ta_confidence, "#.##"), text_color=color.white, text_size=size.small)
+    
+    // Sentiment Oracle
+    so_color = so_signal > 0 ? color.green : so_signal < 0 ? color.red : color.gray
+    table.cell(agentPanel, 0, 2, "🔮 SO (25%)", text_color=color.white, text_size=size.small)
+    table.cell(agentPanel, 1, 2, so_signal > 0 ? "BULL" : so_signal < 0 ? "BEAR" : "NEUT", text_color=so_color, text_size=size.small)
+    table.cell(agentPanel, 2, 2, str.tostring(so_confidence, "#.##"), text_color=color.white, text_size=size.small)
+    
+    // Risk Guardian
+    rg_color = rg_approved ? color.green : color.red
+    table.cell(agentPanel, 0, 3, "🛡️ RG (25%)", text_color=color.white, text_size=size.small)
+    table.cell(agentPanel, 1, 3, rg_approved ? "OK" : "VETO", text_color=rg_color, text_size=size.small)
+    table.cell(agentPanel, 2, 3, str.tostring(rg_confidence, "#.##"), text_color=color.white, text_size=size.small)
+    
+    // Execution Optimizer
+    eo_color = eo_signal > 0.5 ? color.green : eo_signal < -0.5 ? color.red : color.yellow
+    table.cell(agentPanel, 0, 4, "⚡ EO (15%)", text_color=color.white, text_size=size.small)
+    table.cell(agentPanel, 1, 4, eo_abort ? "ABORT" : eo_immediate_long or eo_immediate_short ? "NOW" : "WAIT", text_color=eo_color, text_size=size.small)
+    table.cell(agentPanel, 2, 4, str.tostring(eo_confidence, "#.##"), text_color=color.white, text_size=size.small)
+    
+    // Consensus
+    cons_color = consensus_score >= consensus_threshold ? (consensus_direction > 0 ? color.green : color.red) : color.gray
+    table.cell(agentPanel, 0, 5, "🎯 Consensus", text_color=color.white, text_size=size.small)
+    table.cell(agentPanel, 1, 5, str.tostring(consensus_score, "#.##"), text_color=cons_color, text_size=size.small)
+    table.cell(agentPanel, 2, 5, consensus_direction > 0 ? "LONG" : consensus_direction < 0 ? "SHORT" : "FLAT", text_color=cons_color, text_size=size.small)
+    
+    // Trade Decision
+    trade_color = should_buy ? color.green : should_sell ? color.red : color.gray
+    table.cell(agentPanel, 0, 6, "📍 Action", text_color=color.white, text_size=size.small)
+    table.cell(agentPanel, 1, 6, should_buy ? "🟢 BUY" : should_sell ? "🔴 SELL" : "⬜ WAIT", text_color=trade_color, text_size=size.small)
+    table.cell(agentPanel, 2, 6, "", text_color=color.white, text_size=size.small)
+
+// ============================================
+// ALERTS
+// ============================================
+
+alertcondition(long_entry, title="NexusTrade Long Entry", message="NexusTrade AI Swarm: LONG signal with {{close}} consensus score {{plot_0}}")
+alertcondition(short_entry, title="NexusTrade Short Entry", message="NexusTrade AI Swarm: SHORT signal with {{close}} consensus score {{plot_0}}")
+alertcondition(should_buy or should_sell, title="NexusTrade Trade Signal", message="NexusTrade: Trade signal detected at {{close}}")

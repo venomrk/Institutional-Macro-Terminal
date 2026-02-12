@@ -1,0 +1,60 @@
+# NexusTrade Configuration Settings
+# ==================================
+
+# API Configuration
+api:
+  kimi:
+    base_url: "https://api.moonshot.cn/v1"
+    model: "kimi-k1-5"
+    temperature: 0.2
+    timeout: 30
+    max_retries: 3
+
+# Exchange Configuration
+exchange:
+  name: "binance"
+  type: "future"  # futures trading
+  symbol: "BTC/USDT"
+  testnet: true  # Use testnet by default
+
+# Trading Mode
+trading:
+  mode: "paper"  # paper | live (requires LIVE_MODE=true env var)
+  paper_balance: 10000.0  # Starting paper balance in USDT
+
+# Risk Parameters (HARDCODED - These override AI decisions)
+risk:
+  max_risk_per_trade: 0.02      # 2% max risk per trade
+  max_portfolio_heat: 0.06      # 6% max unrealized loss
+  max_daily_trades: 3           # Max trades per day
+  max_leverage: 5               # Maximum leverage allowed
+  min_atr_threshold: 50         # Minimum ATR(14) for BTC
+  max_correlation: 0.7          # Max portfolio correlation
+
+# Consensus Configuration
+consensus:
+  threshold: 0.75  # Minimum consensus score to trigger trade
+  weights:
+    technical_analyst: 0.35
+    sentiment_oracle: 0.25
+    risk_guardian: 0.25
+    execution_optimizer: 0.15
+
+# Data Configuration
+data:
+  timeframes:
+    - "15m"
+    - "1h"
+    - "4h"
+  ohlcv_limit: 100
+  refresh_interval: 60  # seconds
+
+# Database Configuration
+database:
+  path: "data/nexus_trade.db"
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "json"
+  file: "logs/nexus_trade.log"

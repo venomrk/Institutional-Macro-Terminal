@@ -1,0 +1,12 @@
+I have added a **Connection Doctor** to the sidebar to diagnose why your trades aren't executing.
+
+**Please refresh the App page** (or restart the app).
+
+Look at the Sidebar (Left Panel): 
+1.  **Connected**: Does it show your Server Name (e.g., `Exness-Real`)?
+2.  **Algo Trading**: Does it show "✅ Algo Trading Allowed"?
+    - If it shows "❌ DISABLED", you need to click the **"Algo Trading"** button in your MT5 toolbar (top menu) to enable it.
+
+**Common Fixes:**
+- **Suffix Issue**: If your Market Watch shows `BTCUSD.m` or `Bitcoin`, you must Type that EXACT name in the 'Test Symbol' box.
+- **Account**: Make sure you are logged into the standard Demo/Real account, not an Investor account (read-only).

@@ -1,0 +1,416 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-02-01T18:24:03.789454",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "BUY",
+    "price": 89675.546875,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (1247.62 > 255.09)\n\ud83d\udd25 BULLISH SWEEP: Liquidity grab + Displacement Up.\n\n[AI SUPERVISOR]\nConfidence: 60%\nThreshold: 60%\nDecision: APPROVED",
+    "ai_confidence": 60,
+    "market_context": {
+      "price": 89675.546875,
+      "volume": "1127821312",
+      "recent_high": 89806.9375,
+      "recent_low": 87823.5
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:03.792462",
+      "exit_price": 90275.546875,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  },
+  {
+    "id": 2,
+    "timestamp": "2026-02-01T18:24:04.043362",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "SELL",
+    "price": 90368.203125,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (233.28 > 85.44)\n\ud83d\udd25 BEARISH SWEEP: Liquidity grab + Displacement Down.\n\n[AI SUPERVISOR]\nConfidence: 60%\nThreshold: 60%\nDecision: APPROVED",
+    "ai_confidence": 60,
+    "market_context": {
+      "price": 90368.203125,
+      "volume": "0",
+      "recent_high": 90672.5546875,
+      "recent_low": 89546.15625
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:04.074784",
+      "exit_price": 89768.203125,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-02-01T18:24:04.145234",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "SELL",
+    "price": 87215.671875,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (671.49 > 274.83)\n\ud83d\udd25 BEARISH SWEEP: Liquidity grab + Displacement Down.\n\n[AI SUPERVISOR]\nConfidence: 60%\nThreshold: 60%\nDecision: APPROVE",
+    "ai_confidence": 60,
+    "market_context": {
+      "price": 87215.671875,
+      "volume": "0",
+      "recent_high": 87527.84375,
+      "recent_low": 85337.203125
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:04.155191",
+      "exit_price": 87515.671875,
+      "exit_reason": "SL",
+      "pnl": -300,
+      "outcome": "LOSS"
+    }
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-02-01T18:24:04.189144",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "SELL",
+    "price": 86909.4375,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (2222.45 > 399.65)\n\ud83d\udd25 BEARISH SWEEP: Liquidity grab + Displacement Down.\n\n[AI SUPERVISOR]\nConfidence: 80%\nThreshold: 60%\nDecision: APPROV",
+    "ai_confidence": 80,
+    "market_context": {
+      "price": 86909.4375,
+      "volume": "1868443648",
+      "recent_high": 90234.7734375,
+      "recent_low": 86229.78125
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:04.194610",
+      "exit_price": 86309.4375,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-02-01T18:24:04.280226",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "BUY",
+    "price": 87909.09375,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (717.72 > 286.51)\n\ud83d\udd25 BULLISH SWEEP: Liquidity grab + Displacement Up.\n\n[AI SUPERVISOR]\nConfidence: 60%\nThreshold: 60%\nDecision: APPROVED\n",
+    "ai_confidence": 60,
+    "market_context": {
+      "price": 87909.09375,
+      "volume": "0",
+      "recent_high": 89313.359375,
+      "recent_low": 85114.8828125
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:04.343549",
+      "exit_price": 88509.09375,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-02-01T18:24:04.522020",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "BUY",
+    "price": 89091.078125,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (322.52 > 161.94)\n\ud83d\udd25 BULLISH SWEEP: Liquidity grab + Displacement Up.\n\n[AI SUPERVISOR]\nConfidence: 60%\nThreshold: 55%\nDecision: APPROVED\n",
+    "ai_confidence": 60,
+    "market_context": {
+      "price": 89091.078125,
+      "volume": "4295059456",
+      "recent_high": 88462.0703125,
+      "recent_low": 86917.9765625
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:04.523589",
+      "exit_price": 88791.078125,
+      "exit_reason": "SL",
+      "pnl": -300,
+      "outcome": "LOSS"
+    }
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-02-01T18:24:04.796051",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "SELL",
+    "price": 87911.6328125,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (548.79 > 199.81)\n\ud83d\udd25 BEARISH SWEEP: Liquidity grab + Displacement Down.\n\n[AI SUPERVISOR]\nConfidence: 60%\nThreshold: 55%\nDecision: APPROVE",
+    "ai_confidence": 60,
+    "market_context": {
+      "price": 87911.6328125,
+      "volume": "0",
+      "recent_high": 89019.9375,
+      "recent_low": 87814.0234375
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:04.814776",
+      "exit_price": 87311.6328125,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-02-01T18:24:05.012705",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "SELL",
+    "price": 92573.4921875,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (309.08 > 153.48)\n\ud83d\udd25 BEARISH SWEEP: Liquidity grab + Displacement Down.\n\n[AI SUPERVISOR]\nConfidence: 80%\nThreshold: 55%\nDecision: APPROVE",
+    "ai_confidence": 80,
+    "market_context": {
+      "price": 92573.4921875,
+      "volume": "1490718720",
+      "recent_high": 94673.3984375,
+      "recent_low": 93119.6328125
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.014747",
+      "exit_price": 91973.4921875,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-02-01T18:24:05.173068",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "BUY",
+    "price": 91032.3671875,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (409.94 > 119.07)\n\ud83d\udd25 BULLISH SWEEP: Liquidity grab + Displacement Up.\n\n[AI SUPERVISOR]\nConfidence: 80%\nThreshold: 55%\nDecision: APPROVED\n",
+    "ai_confidence": 80,
+    "market_context": {
+      "price": 91032.3671875,
+      "volume": "879105024",
+      "recent_high": 91147.3671875,
+      "recent_low": 90226.9609375
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.177666",
+      "exit_price": 91632.3671875,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-02-01T18:24:05.199230",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "BUY",
+    "price": 92042.640625,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (743.70 > 293.50)\n\ud83d\udd25 BULLISH SWEEP: Liquidity grab + Displacement Up.\n\n[AI SUPERVISOR]\nConfidence: 80%\nThreshold: 55%\nDecision: APPROVED\n",
+    "ai_confidence": 80,
+    "market_context": {
+      "price": 92042.640625,
+      "volume": "1636651008",
+      "recent_high": 92384.8515625,
+      "recent_low": 90095.2578125
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.202315",
+      "exit_price": 91742.640625,
+      "exit_reason": "SL",
+      "pnl": -300,
+      "outcome": "LOSS"
+    }
+  },
+  {
+    "id": 11,
+    "timestamp": "2026-02-01T18:24:05.363845",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "SELL",
+    "price": 95323.453125,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (231.02 > 77.05)\n\ud83d\udd25 BEARISH SWEEP: Liquidity grab + Displacement Down.\n\n[AI SUPERVISOR]\nConfidence: 60%\nThreshold: 55%\nDecision: APPROVED",
+    "ai_confidence": 60,
+    "market_context": {
+      "price": 95323.453125,
+      "volume": "0",
+      "recent_high": 95596.8828125,
+      "recent_low": 95020.9609375
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.402815",
+      "exit_price": 94723.453125,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  },
+  {
+    "id": 12,
+    "timestamp": "2026-02-01T18:24:05.483244",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "SELL",
+    "price": 87895.9296875,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (2606.39 > 438.62)\n\ud83d\udd25 BEARISH SWEEP: Liquidity grab + Displacement Down.\n\n[AI SUPERVISOR]\nConfidence: 80%\nThreshold: 55%\nDecision: APPROV",
+    "ai_confidence": 80,
+    "market_context": {
+      "price": 87895.9296875,
+      "volume": "3013287936",
+      "recent_high": 90412.0625,
+      "recent_low": 87585.9921875
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.486293",
+      "exit_price": 88195.9296875,
+      "exit_reason": "SL",
+      "pnl": -300,
+      "outcome": "LOSS"
+    }
+  },
+  {
+    "id": 13,
+    "timestamp": "2026-02-01T18:24:05.536113",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "SELL",
+    "price": 89394.3515625,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (377.97 > 242.71)\n\ud83d\udd25 BEARISH SWEEP: Liquidity grab + Displacement Down.\n\n[AI SUPERVISOR]\nConfidence: 80%\nThreshold: 55%\nDecision: APPROVE",
+    "ai_confidence": 80,
+    "market_context": {
+      "price": 89394.3515625,
+      "volume": "211247104",
+      "recent_high": 90220.1015625,
+      "recent_low": 88438.4453125
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.550199",
+      "exit_price": 88794.3515625,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  },
+  {
+    "id": 14,
+    "timestamp": "2026-02-01T18:24:05.554972",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "BUY",
+    "price": 90003.8515625,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (629.52 > 220.47)\n\ud83d\udd25 BULLISH SWEEP: Liquidity grab + Displacement Up.\n\n[AI SUPERVISOR]\nConfidence: 60%\nThreshold: 55%\nDecision: APPROVED\n",
+    "ai_confidence": 60,
+    "market_context": {
+      "price": 90003.8515625,
+      "volume": "0",
+      "recent_high": 89924.640625,
+      "recent_low": 88585.921875
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.557498",
+      "exit_price": 90603.8515625,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  },
+  {
+    "id": 15,
+    "timestamp": "2026-02-01T18:24:05.558777",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "BUY",
+    "price": 90490.875,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (367.45 > 222.26)\n\ud83d\udd25 BULLISH SWEEP: Liquidity grab + Displacement Up.\n\n[AI SUPERVISOR]\nConfidence: 80%\nThreshold: 55%\nDecision: APPROVED\n",
+    "ai_confidence": 80,
+    "market_context": {
+      "price": 90490.875,
+      "volume": "1752940544",
+      "recent_high": 90334.65625,
+      "recent_low": 88585.921875
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.564341",
+      "exit_price": 90190.875,
+      "exit_reason": "SL",
+      "pnl": -300,
+      "outcome": "LOSS"
+    }
+  },
+  {
+    "id": 16,
+    "timestamp": "2026-02-01T18:24:05.645592",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "SELL",
+    "price": 87546.7421875,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (573.41 > 208.73)\n\ud83d\udd25 BEARISH SWEEP: Liquidity grab + Displacement Down.\n\n[AI SUPERVISOR]\nConfidence: 60%\nThreshold: 55%\nDecision: APPROVE",
+    "ai_confidence": 60,
+    "market_context": {
+      "price": 87546.7421875,
+      "volume": "0",
+      "recent_high": 88715.4921875,
+      "recent_low": 86003.7109375
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.650135",
+      "exit_price": 87846.7421875,
+      "exit_reason": "SL",
+      "pnl": -300,
+      "outcome": "LOSS"
+    }
+  },
+  {
+    "id": 17,
+    "timestamp": "2026-02-01T18:24:05.680222",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "BUY",
+    "price": 88541.4921875,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (298.41 > 177.56)\n\ud83d\udd25 BULLISH SWEEP: Liquidity grab + Displacement Up.\n\n[AI SUPERVISOR]\nConfidence: 80%\nThreshold: 55%\nDecision: APPROVED\n",
+    "ai_confidence": 80,
+    "market_context": {
+      "price": 88541.4921875,
+      "volume": "985309184",
+      "recent_high": 88813.1328125,
+      "recent_low": 87453.5859375
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.682935",
+      "exit_price": 88241.4921875,
+      "exit_reason": "SL",
+      "pnl": -300,
+      "outcome": "LOSS"
+    }
+  },
+  {
+    "id": 18,
+    "timestamp": "2026-02-01T18:24:05.687620",
+    "type": "ENTRY",
+    "symbol": "BTC-USD",
+    "signal": "BUY",
+    "price": 88292.1875,
+    "reason": "Analyzing BTC-USD [SMC SNIPER]...\nDisplacement Candle Detected! (790.65 > 256.50)\n\ud83d\udd25 BULLISH SWEEP: Liquidity grab + Displacement Up.\n\n[AI SUPERVISOR]\nConfidence: 80%\nThreshold: 70%\nDecision: APPROVED\n",
+    "ai_confidence": 80,
+    "market_context": {
+      "price": 88292.1875,
+      "volume": "644694016",
+      "recent_high": 88813.1328125,
+      "recent_low": 87268.1953125
+    },
+    "exit_data": {
+      "timestamp": "2026-02-01T18:24:05.691759",
+      "exit_price": 88892.1875,
+      "exit_reason": "TP",
+      "pnl": 600,
+      "outcome": "WIN"
+    }
+  }
+]

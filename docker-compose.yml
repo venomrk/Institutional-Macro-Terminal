@@ -1,0 +1,19 @@
+services:
+  openclaw-hub:
+    build: .
+    container_name: openclaw-hub
+    ports:
+      - "45993:45993"
+    environment:
+      - PROXY_URL=socks5://tor-proxy:9050
+    depends_on:
+      - tor-proxy
+    restart: unless-stopped
+
+  tor-proxy:
+    image: dperson/torproxy
+    container_name: tor-proxy
+    ports:
+      - "9050:9050"
+    restart: unless-stopped
+    # This provides a SOCKS5 proxy that anonymizes all traffic through Tor

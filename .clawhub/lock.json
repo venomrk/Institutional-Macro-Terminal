@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "skills": {
+    "moltbook-interact": {
+      "version": "1.0.1",
+      "installedAt": 1769970080179
+    },
+    "moltbook-registry": {
+      "version": "1.0.3",
+      "installedAt": 1769970094167
+    },
+    "github": {
+      "version": "1.0.0",
+      "installedAt": 1770442284543
+    },
+    "tavily": {
+      "version": "1.0.0",
+      "installedAt": 1770442295115
+    },
+    "browser-use": {
+      "version": "1.0.0",
+      "installedAt": 1770442305820
+    },
+    "discord": {
+      "version": "1.0.1",
+      "installedAt": 1770442313364
+    },
+    "slack": {
+      "version": "1.0.0",
+      "installedAt": 1770442321863
+    }
+  }
+}

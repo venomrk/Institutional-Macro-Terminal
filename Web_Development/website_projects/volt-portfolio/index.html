@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/typescript.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOLT-PORTFOLIO // POWER STATION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="grid-bg"></div>
+  <canvas id="canvas-overlay"></canvas>
+  <div id="shock-layer" class="shock-overlay"></div>
+
+  <div class="scroll-progress" id="progress-bar"></div>
+
+  <header>
+    <nav>
+      <span style="color: var(--neon-blue); font-weight: bold; letter-spacing: 2px;">⚡ VOLT_SYSTEM_OS v1.0</span>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section id="hero">
+      <div class="flicker">
+        <h1>POWER STATION</h1>
+        <p style="color: var(--neon-blue);">MANUAL_OVERRIDE: INITIALIZED</p>
+      </div>
+      <div style="margin-top: 50px; font-size: 0.8rem; opacity: 0.5;">
+        [ SCROLL TO GEN_POWER ]
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>CORE_PLUGINS</h2>
+      <div id="skills-grid"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <!-- Skill panels will be injected here -->
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>ACTIVE_CIRCUITS</h2>
+      <div id="projects-list" style="display: flex; flex-direction: column; gap: 40px;">
+        <!-- Projects will be injected here -->
+      </div>
+    </section>
+
+    <section id="terminal">
+      <h2>SYSTEM_LOG</h2>
+      <div class="power-panel" style="font-family: monospace; color: #0f0;">
+        <div id="terminal-output">> system checking...<br>> wires active...</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

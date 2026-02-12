@@ -1,0 +1,33 @@
+{
+    "mcpServers": {
+        "google-maps": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-google-maps"
+            ],
+            "env": {
+                "GOOGLE_MAPS_API_KEY": "YOUR_API_KEY_HERE"
+            }
+        },
+        "fireflies": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-fireflies"
+            ],
+            "env": {
+                "FIREFLIES_API_KEY": "YOUR_API_KEY_HERE"
+            }
+        },
+        "filesystem": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-filesystem",
+                "c:\\Users\\raksh\\Desktop\\english",
+                "c:\\Users\\raksh\\Desktop\\english\\skills"
+            ]
+        }
+    }
+}
